@@ -7,7 +7,14 @@
         "caption",
         "ready"
       ],
-      "readsDuringInit": []
+      "readsDuringInit": [],
+      "file": "plugins/normalize-v1.mjs",
+      "imports": [
+        {
+          "binding": "dictionary.shared",
+          "mode": "live"
+        }
+      ]
     },
     {
       "id": "normalize",
@@ -18,7 +25,8 @@
       ],
       "readsDuringInit": [
         "topic.current"
-      ]
+      ],
+      "file": "plugins/normalize-v2.mjs"
     },
     {
       "id": "topic",
@@ -28,15 +36,19 @@
       ],
       "readsDuringInit": [
         "normalize.ready"
-      ]
+      ],
+      "file": "plugins/topic-v2.mjs"
     },
     {
       "id": "dictionary",
       "rev": 1,
       "exports": [
-        "shared"
+        "shared",
+        "update"
       ],
-      "callsAfterReady": []
+      "callsAfterReady": [],
+      "file": "plugins/dictionary-v1.mjs",
+      "sharing": "permitted"
     },
     {
       "id": "line",
@@ -44,8 +56,19 @@
       "exports": [
         "caption"
       ],
-      "callsAfterReady": [
+      "file": "plugins/line-v2.mjs",
+      "readsDuringInit": [
         "dictionary.shared"
+      ],
+      "imports": [
+        {
+          "binding": "dictionary.shared",
+          "mode": "value"
+        },
+        {
+          "binding": "dictionary.shared",
+          "mode": "live"
+        }
       ]
     }
   ],
@@ -112,6 +135,24 @@
       "channels": [
         "A"
       ]
+    }
+  ],
+  "channelProfiles": [
+    {
+      "name": "A",
+      "starting": "normalize/1",
+      "privateDictionary": {
+        "name": "places",
+        "term": "东门"
+      }
+    },
+    {
+      "name": "B",
+      "starting": "dictionary/1",
+      "privateDictionary": {
+        "name": "places",
+        "term": "西门"
+      }
     }
   ]
 }
