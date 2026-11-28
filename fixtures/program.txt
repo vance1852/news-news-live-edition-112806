@@ -1,0 +1,5 @@
+edition noon rev 2
+module normalize imports topic.current live
+module topic imports normalize.ready live
+channel A uses normalize.caption
+channel B uses dictionary.shared

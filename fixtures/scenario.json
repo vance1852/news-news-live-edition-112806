@@ -1,0 +1,117 @@
+{
+  "modules": [
+    {
+      "id": "normalize",
+      "rev": 1,
+      "exports": [
+        "caption",
+        "ready"
+      ],
+      "readsDuringInit": []
+    },
+    {
+      "id": "normalize",
+      "rev": 2,
+      "exports": [
+        "caption",
+        "ready"
+      ],
+      "readsDuringInit": [
+        "topic.current"
+      ]
+    },
+    {
+      "id": "topic",
+      "rev": 2,
+      "exports": [
+        "current"
+      ],
+      "readsDuringInit": [
+        "normalize.ready"
+      ]
+    },
+    {
+      "id": "dictionary",
+      "rev": 1,
+      "exports": [
+        "shared"
+      ],
+      "callsAfterReady": []
+    },
+    {
+      "id": "line",
+      "rev": 2,
+      "exports": [
+        "caption"
+      ],
+      "callsAfterReady": [
+        "dictionary.shared"
+      ]
+    }
+  ],
+  "switches": [
+    [
+      "A",
+      "normalize",
+      2
+    ],
+    [
+      "B",
+      "line",
+      2
+    ]
+  ],
+  "events": [
+    [
+      "A",
+      "c1",
+      "accepted",
+      1
+    ],
+    [
+      "A",
+      "c2",
+      "accepted",
+      1
+    ],
+    [
+      "B",
+      "c3",
+      "staged",
+      2
+    ],
+    [
+      "A",
+      "c1",
+      "displayed",
+      1
+    ],
+    [
+      "A",
+      "c2",
+      "pending",
+      1
+    ],
+    [
+      "B",
+      "c3",
+      "displayed",
+      2
+    ]
+  ],
+  "lifecycle": [
+    {
+      "instance": "dictionary/1",
+      "channels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "instance": "normalize/1",
+      "channels": [
+        "A"
+      ]
+    }
+  ]
+}
