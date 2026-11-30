@@ -1,0 +1,53 @@
+{
+  "edition": "night",
+  "modules": [
+    {
+      "id": "places",
+      "rev": 1,
+      "file": "plugins/places-private.mjs",
+      "exports": ["places", "setPlaces"],
+      "sharing": "private",
+      "privateChannel": "*",
+      "imports": []
+    },
+    {
+      "id": "normalize",
+      "rev": 3,
+      "file": "plugins/normalize-v3.mjs",
+      "exports": ["caption"],
+      "readsDuringInit": ["places.places"],
+      "imports": [{ "binding": "places.places", "mode": "value" }],
+      "importSpecifiers": [
+        { "binding": "places.places", "mode": "value", "specifier": "./places-private.mjs" }
+      ]
+    },
+    {
+      "id": "feishou",
+      "rev": 1,
+      "file": "plugins/feishou-v1.mjs",
+      "exports": ["signal", "init"],
+      "asyncInit": "init",
+      "imports": []
+    },
+    {
+      "id": "relay",
+      "rev": 1,
+      "file": "plugins/relay-v1.mjs",
+      "exports": ["ready", "boot", "relay"],
+      "asyncInit": "boot",
+      "awaitsInit": ["feishou.signal"],
+      "imports": [{ "binding": "feishou.signal", "mode": "live" }],
+      "importSpecifiers": [
+        { "binding": "feishou.signal", "mode": "live", "specifier": "./feishou-v1.mjs" }
+      ]
+    }
+  ],
+  "probe": {
+    "normalize.caption": "探针",
+    "relay.relay": "探针"
+  },
+  "channels": {
+    "A": { "entry": "normalize.caption" },
+    "C": { "entry": "relay.relay" }
+  }
+}

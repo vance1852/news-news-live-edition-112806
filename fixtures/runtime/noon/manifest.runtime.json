@@ -1,0 +1,79 @@
+{
+  "edition": "noon",
+  "modules": [
+    {
+      "id": "dictionary",
+      "rev": 1,
+      "file": "plugins/dictionary-v1.mjs",
+      "exports": ["shared", "update", "broadcast", "dispose"],
+      "gatedExports": ["broadcast"],
+      "sharing": "permitted",
+      "supportedLifetimes": ["noon", "night"],
+      "imports": []
+    },
+    {
+      "id": "places",
+      "rev": 1,
+      "file": "plugins/places-private.mjs",
+      "exports": ["places", "setPlaces"],
+      "sharing": "private",
+      "privateChannel": "*",
+      "imports": []
+    },
+    {
+      "id": "caption",
+      "rev": 1,
+      "file": "plugins/caption-v1.mjs",
+      "exports": ["ready", "caption", "warmup"],
+      "asyncInit": "warmup",
+      "imports": [{ "binding": "clock.now", "mode": "live" }],
+      "importSpecifiers": [
+        { "binding": "clock.now", "mode": "live", "specifier": "./clock-v1.mjs" }
+      ]
+    },
+    {
+      "id": "clock",
+      "rev": 1,
+      "file": "plugins/clock-v1.mjs",
+      "exports": ["now", "status"],
+      "imports": [{ "binding": "caption.ready", "mode": "live" }],
+      "importSpecifiers": [
+        { "binding": "caption.ready", "mode": "live", "specifier": "./caption-v1.mjs" }
+      ]
+    },
+    {
+      "id": "line",
+      "rev": 2,
+      "file": "plugins/line-v2.mjs",
+      "exports": ["caption"],
+      "imports": [
+        { "binding": "dictionary.shared", "mode": "live" },
+        { "binding": "dictionary.shared", "mode": "value" }
+      ],
+      "importSpecifiers": [
+        { "binding": "dictionary.shared", "mode": "live", "specifier": "dictionary-live" },
+        { "binding": "dictionary.shared", "mode": "value", "specifier": "dictionary-value" }
+      ]
+    },
+    {
+      "id": "announcer",
+      "rev": 1,
+      "file": "plugins/announcer-v1.mjs",
+      "exports": ["announce"],
+      "imports": [{ "binding": "dictionary.broadcast", "mode": "live" }],
+      "importSpecifiers": [
+        { "binding": "dictionary.broadcast", "mode": "live", "specifier": "dictionary-gated" }
+      ]
+    }
+  ],
+  "probe": {
+    "caption.caption": "探针",
+    "line.caption": "探针",
+    "announcer.announce": "探针"
+  },
+  "channels": {
+    "A": { "entry": "caption.caption" },
+    "B": { "entry": "line.caption" },
+    "D": { "entry": "announcer.announce" }
+  }
+}

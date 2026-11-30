@@ -1,0 +1,48 @@
+{
+  "edition": "broken",
+  "modules": [
+    {
+      "id": "alpha",
+      "rev": 1,
+      "file": "plugins/alpha-bad.mjs",
+      "exports": ["stamp"],
+      "readsDuringInit": ["beta.mark"],
+      "imports": [{ "binding": "beta.mark", "mode": "value" }],
+      "importSpecifiers": [
+        { "binding": "beta.mark", "mode": "value", "specifier": "./beta-bad.mjs" }
+      ]
+    },
+    {
+      "id": "beta",
+      "rev": 1,
+      "file": "plugins/beta-bad.mjs",
+      "exports": ["mark"],
+      "readsDuringInit": ["alpha.stamp"],
+      "imports": [{ "binding": "alpha.stamp", "mode": "value" }],
+      "importSpecifiers": [
+        { "binding": "alpha.stamp", "mode": "value", "specifier": "./alpha-bad.mjs" }
+      ]
+    },
+    {
+      "id": "waiter",
+      "rev": 1,
+      "file": "plugins/waiter-bad.mjs",
+      "exports": ["ready", "boot"],
+      "asyncInit": "boot",
+      "awaitsInit": ["silent.token"],
+      "imports": [{ "binding": "silent.token", "mode": "live" }],
+      "importSpecifiers": [
+        { "binding": "silent.token", "mode": "live", "specifier": "./silent-v1.mjs" }
+      ]
+    },
+    {
+      "id": "silent",
+      "rev": 1,
+      "file": "plugins/silent-v1.mjs",
+      "exports": ["token"],
+      "imports": []
+    }
+  ],
+  "probe": {},
+  "channels": {}
+}
